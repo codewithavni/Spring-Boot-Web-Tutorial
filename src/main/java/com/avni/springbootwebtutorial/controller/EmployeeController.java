@@ -1,9 +1,12 @@
 package com.avni.springbootwebtutorial.controller;
 
 import com.avni.springbootwebtutorial.dto.EmployeeDTO;
+import com.avni.springbootwebtutorial.entities.EmployeeEntity;
+import com.avni.springbootwebtutorial.repositories.EmployeeRepository;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping(path="/employees")
@@ -14,28 +17,36 @@ public class EmployeeController {
 //        return "Secret Message : 123455fjkde";
 //    }
 
+    private final EmployeeRepository employeeRepository;
+
+    public EmployeeController(EmployeeRepository employeeRepository){
+        this.employeeRepository = employeeRepository;
+    }
+
      //@GetMapping("/employees/{employeeId}") //1st way when you do no't have @RequestMapping (Parentclass)
      @GetMapping("/{employeeId}")
-     public EmployeeDTO getEmployeeId(@PathVariable Long employeeId){
-         return new EmployeeDTO(employeeId, "Avni", "avni@gmail.com", 24, LocalDate.of(2024, 11, 22), true);
-     }
+     public EmployeeEntity getEmployeeId(@PathVariable(name = "employeeId") Long id) {
+        return employeeRepository.findById(id).orElse(null);
+    }
 
      //@GetMapping(path = "/employees") //1st way when you do no't have @RequestMapping (Parentclass)
     @GetMapping
-    public String getAllEmployees(@RequestParam(required = false) Integer age,
-                                  @RequestParam(required = false) String sortBy){
+    public List<EmployeeEntity> getAllEmployees(@RequestParam(required = false) Integer age,
+                                                @RequestParam(required = false) String sortBy){
 
-         return "Hi age "+age+" "+sortBy;
+         return employeeRepository.findAll();
 
      }
 
      @PostMapping
-     public String createNewEmployee(){
-         return "Hello from PostMapping";
+     public EmployeeEntity createNewEmployee(@RequestBody EmployeeEntity inputEmployee){
+
+         return employeeRepository.save(inputEmployee);
      }
 
      @PutMapping
     public String updateEmployeeId(){
+
          return"Hello from Put Mapping";
      }
 
