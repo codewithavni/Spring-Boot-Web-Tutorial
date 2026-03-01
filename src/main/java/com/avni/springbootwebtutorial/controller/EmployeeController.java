@@ -3,6 +3,7 @@ package com.avni.springbootwebtutorial.controller;
 import com.avni.springbootwebtutorial.dto.EmployeeDTO;
 import com.avni.springbootwebtutorial.entities.EmployeeEntity;
 import com.avni.springbootwebtutorial.repositories.EmployeeRepository;
+import com.avni.springbootwebtutorial.services.EmployeeService;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -17,31 +18,31 @@ public class EmployeeController {
 //        return "Secret Message : 123455fjkde";
 //    }
 
-    private final EmployeeRepository employeeRepository;
+    private final EmployeeService employeeService;
 
-    public EmployeeController(EmployeeRepository employeeRepository){
-        this.employeeRepository = employeeRepository;
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
     }
 
-     //@GetMapping("/employees/{employeeId}") //1st way when you do no't have @RequestMapping (Parentclass)
+    //@GetMapping("/employees/{employeeId}") //1st way when you do no't have @RequestMapping (Parentclass)
      @GetMapping("/{employeeId}")
-     public EmployeeEntity getEmployeeId(@PathVariable(name = "employeeId") Long id) {
-        return employeeRepository.findById(id).orElse(null);
+     public EmployeeDTO getEmployeeId(@PathVariable(name = "employeeId") Long id) {
+        return employeeService.getEmployeeId(id);
     }
 
      //@GetMapping(path = "/employees") //1st way when you do no't have @RequestMapping (Parentclass)
     @GetMapping
-    public List<EmployeeEntity> getAllEmployees(@RequestParam(required = false) Integer age,
+    public List<EmployeeDTO> getAllEmployees(@RequestParam(required = false) Integer age,
                                                 @RequestParam(required = false) String sortBy){
 
-         return employeeRepository.findAll();
+         return employeeService.getAllEmployees();
 
      }
 
      @PostMapping
-     public EmployeeEntity createNewEmployee(@RequestBody EmployeeEntity inputEmployee){
+     public EmployeeDTO createNewEmployee(@RequestBody EmployeeDTO inputEmployee){
 
-         return employeeRepository.save(inputEmployee);
+         return employeeService.createNewEmployee(inputEmployee);
      }
 
      @PutMapping
